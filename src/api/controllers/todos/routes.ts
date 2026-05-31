@@ -5,6 +5,7 @@ import { getById } from "./get-by-id";
 import { deleteById } from "./delete-by-id";
 import { updateById } from "./update-by-id";
 import { setCompleted } from "./set-completed";
+import { complete } from "./complete";
 
 export async function todosRoutes(app: FastifyInstance) {
   app.get("", getAll);
@@ -13,4 +14,5 @@ export async function todosRoutes(app: FastifyInstance) {
   app.delete("/:id", deleteById);
   app.put("/:id", updateById);
   app.patch("/:id/completed", setCompleted);
+  app.patch("/:id/complete", complete);
 }
